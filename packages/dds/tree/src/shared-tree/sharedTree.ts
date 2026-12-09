@@ -39,6 +39,7 @@ import {
 	TreeStoredSchemaRepository,
 	type TreeTypeSet,
 	detachedFieldIndexCodecBuilder,
+	DetachedFieldIndexFormatVersion,
 	makeDetachedFieldIndex,
 	moveToDetachedField,
 } from "../core/index.js";
@@ -278,11 +279,15 @@ export class SharedTreeKernel
 			options.shouldEncodeIncrementally,
 		);
 		const revisionTagCodec = new RevisionTagCodec(idCompressor);
-		const removedRootsSummarizer = new DetachedFieldIndexSummarizer(
-			removedRoots,
+		const detachedFieldIndexCodec = detachedFieldIndexCodecBuilder.build({
+			...options,
 			revisionTagCodec,
 			idCompressor,
-			options,
+		});
+		const removedRootsSummarizer = new DetachedFieldIndexSummarizer(
+			removedRoots,
+			detachedFieldIndexCodec,
+			options.minVersionForCollab,
 		);
 		const innerChangeFamily = new SharedTreeChangeFamily(
 			revisionTagCodec,
@@ -335,7 +340,8 @@ export class SharedTreeKernel
 			forest,
 			fieldBatchCodec,
 			removedRoots,
-			allowGroupedDetaches: false,
+			allowGroupedDetaches:
+				detachedFieldIndexCodec.writeVersion === DetachedFieldIndexFormatVersion.v3,
 			chunkCompressionStrategy: options.treeEncodeType,
 			codecOptions: options,
 			getFinalizedCommit: () => this.getTrunkHead(),

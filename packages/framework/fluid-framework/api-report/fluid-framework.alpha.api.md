@@ -651,6 +651,7 @@ export const FluidClientVersion: {
     readonly v2_74: "2.74.0";
     readonly v2_80: "2.80.0";
     readonly v2_117: "2.117.0";
+    readonly v3_17: "3.17.0";
 };
 
 // @alpha @sealed
