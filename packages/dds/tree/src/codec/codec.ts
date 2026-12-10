@@ -598,6 +598,26 @@ export const FluidClientVersion = {
 	 * client that maps 2.117.0 to an older format would silently strip metadata when encoding.
 	 */
 	v2_117: "2.117.0",
+
+	/**
+	 * Fluid Framework Client 3.17 and newer.
+	 * @remarks
+	 * New formats introduced in 3.17:
+	 * - DetachedFieldIndexFormatVersion.v3 - written when minVersionForCollab \>= 3.17
+	 *
+	 * This format allows detached fields to contain multiple nodes, reducing the storage and processing overhead of retained detached content.
+	 * It is not enabled by default.
+	 * Selecting an older detached-index writer with {@link CodecWriteOptions.writeVersionOverrides} also disables creation of grouped detached fields.
+	 * Reading a summary does not change the selected writer.
+	 * After loading grouped detached fields, an older writer cannot summarize them until they have been removed or reduced to singleton fields.
+	 *
+	 * @privateRemarks
+	 * The 3.17.0 release assignment is provisional for the detached-range review chain.
+	 * It permits validation on this checkout without changing the codec selector's current-package version cap.
+	 * Before upstream merge, confirm the first minor release containing the complete range-capable stack and update this entry, its registry reference, and release documentation together if needed.
+	 * The source checkout's package version alone does not establish a safe compatibility boundary.
+	 */
+	v3_17: "3.17.0",
 } as const satisfies Record<string, OldestSupportedClientVersion>;
 
 /**
